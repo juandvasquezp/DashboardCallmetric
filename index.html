@@ -156,6 +156,27 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" id="kpi-container">
                 </div>
 
+                <!-- Drivers de Calidad - Ahora al inicio -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="font-bold text-slate-700">Drivers de Calidad</h3>
+                            <span
+                                class="text-[10px] bg-purple-100 text-purple-700 px-2 py-1 rounded-full font-bold">Score
+                                360</span>
+                        </div>
+                        <div class="h-64 relative w-full flex justify-center">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card p-6 flex flex-col">
+                        <h3 class="font-bold text-slate-700 mb-4">Top Performers (Ventas)</h3>
+                        <div class="flex-1 overflow-y-auto pr-2 custom-scroll space-y-3" id="topAgentsList">
+                        </div>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="card p-6 lg:col-span-2">
                         <div class="flex justify-between items-center mb-6">
@@ -211,26 +232,6 @@
                             class="mt-4 p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
                             <span class="text-xs font-medium text-slate-500">Silencio Prom.</span>
                             <span class="font-bold text-slate-700" id="avgSilenceDisplay">0s</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="card p-6">
-                        <div class="flex justify-between items-start mb-4">
-                            <h3 class="font-bold text-slate-700">Drivers de Calidad</h3>
-                            <span
-                                class="text-[10px] bg-purple-100 text-purple-700 px-2 py-1 rounded-full font-bold">Score
-                                360</span>
-                        </div>
-                        <div class="h-64 relative w-full flex justify-center">
-                            <canvas id="radarChart"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="card p-6 flex flex-col">
-                        <h3 class="font-bold text-slate-700 mb-4">Top Performers (Ventas)</h3>
-                        <div class="flex-1 overflow-y-auto pr-2 custom-scroll space-y-3" id="topAgentsList">
                         </div>
                     </div>
                 </div>
@@ -390,7 +391,7 @@
             const kpis = [
                 { id: "TOTAL", l: "Gestiones Totales", v: total.toLocaleString(), i: "fa-phone-flip", c: "blue" },
                 { id: "SALES", l: "Ventas Cerradas", v: sales, sub: conv + "% Conv. (Efec.)", i: "fa-check-to-slot", c: "emerald" },
-                { id: "SCORE", l: "Score Calidad", v: score + "/100", i: "fa-star", c: "purple" },
+                { id: "SCORE", l: "% Calidad Promedio", v: score + "/100", i: "fa-star", c: "purple" },
                 { id: "AHT", l: "T. Promedio ", v: Math.floor(dur / 60) + "m " + (dur % 60) + "s", i: "fa-stopwatch", c: "amber" }
             ];
 
@@ -1162,7 +1163,7 @@
                             <p class="text-xl font-bold text-indigo-600" id="modalConv">0%</p>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center">
-                            <p class="text-[10px] uppercase font-bold text-slate-400">Score Prom.</p>
+                            <p class="text-[10px] uppercase font-bold text-slate-400">% Calidad Promedio</p>
                             <p class="text-xl font-bold text-purple-600" id="modalScore">0</p>
                         </div>
                         <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 text-center">
@@ -1179,7 +1180,7 @@
                                     <th class="py-3 pl-2">Fecha</th>
                                     <th class="py-3">Motivo & Sentimiento</th>
                                     <th class="py-3 text-center">Duración</th>
-                                    <th class="py-3 text-center">Score</th>
+                                    <th class="py-3 text-center">% Calidad</th>
                                     <th class="py-3 text-right pr-2">Estado</th>
                                 </tr>
                             </thead>
